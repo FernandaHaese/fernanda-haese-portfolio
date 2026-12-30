@@ -47,7 +47,13 @@ export function ButtonLink(props: ButtonLinkInternalProps | ButtonLinkExternalPr
       </a>
     );
   }
-  const { variant: _v, size: _s, className: _c, children: _ch, ...rest } = props as ButtonLinkInternalProps;
+  const {
+    variant: _v,
+    size: _s,
+    className: _c,
+    children: _ch,
+    ...rest
+  } = props as ButtonLinkInternalProps;
   return (
     <Link {...rest} className={base}>
       {children}
@@ -58,7 +64,10 @@ export function ButtonLink(props: ButtonLinkInternalProps | ButtonLinkExternalPr
 export const ExternalButtonAnchor = forwardRef<
   HTMLAnchorElement,
   AnchorHTMLAttributes<HTMLAnchorElement> & Common
->(function ExternalButtonAnchor({ variant = "lilac", size = "md", className, children, ...rest }, ref) {
+>(function ExternalButtonAnchor(
+  { variant = "lilac", size = "md", className, children, ...rest },
+  ref,
+) {
   const isGhost = variant === "ghost";
   return (
     <a
